@@ -1,1 +1,1 @@
-idf_component_register(SRCS "main.c" "mipi_camera.c" INCLUDE_DIRS "." REQUIRES esp_driver_cam esp_driver_isp esp_driver_jpeg esp_driver_i2c esp_driver_uart esp_wifi nvs_flash esp_netif esp_http_server)
+idf_component_register(SRCS "jpeg_encoder.c" "wifi_manager.c" "main.c" "mipi_camera.c" INCLUDE_DIRS "." REQUIRES esp_driver_cam esp_driver_isp esp_driver_jpeg esp_driver_i2c esp_driver_uart esp_wifi nvs_flash esp_netif esp_http_server)

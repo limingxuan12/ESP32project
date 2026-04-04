@@ -118,7 +118,16 @@ bool mipi_camera_init(void)
         return false;
     }
     
-    ESP_ERROR_CHECK(esp_cam_sensor_set_format(cam_dev, NULL));
+    // 查询传感器支持的格式列表，选择 1280x720 (index 1)
+    esp_cam_sensor_format_array_t fmt_array = {0};
+    ESP_ERROR_CHECK(esp_cam_sensor_query_format(cam_dev, &fmt_array));
+    if (fmt_array.count < 2) {
+        ESP_LOGE(TAG, "Expected at least 2 formats, got %lu", fmt_array.count);
+        return false;
+    };
+    const esp_cam_sensor_format_t *target_fmt = &fmt_array.format_array[1]; // 1280x720@50fps
+    ESP_LOGI(TAG, "Selecting format: %s (%dx%d)", target_fmt->name, target_fmt->width, target_fmt->height);
+    ESP_ERROR_CHECK(esp_cam_sensor_set_format(cam_dev, target_fmt));
 
     esp_cam_sensor_format_t cam_format;
     ESP_ERROR_CHECK(esp_cam_sensor_get_format(cam_dev, &cam_format));
